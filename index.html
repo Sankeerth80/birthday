@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever Likihitha 💖</title>
+
+<style>
+  :root {
+    --primary: #ff4da6;
+    --secondary: #ff1a8c;
+    --gold: #ffd700;
+    --glass: rgba(255, 255, 255, 0.15);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #1a001a, #4d004d);
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* SCREENS */
+  .screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .active { display: flex; z-index: 10; animation: fadeIn 0.8s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  h1 { font-size: clamp(26px, 7vw, 42px); margin-bottom: 20px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+
+  button {
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 26, 140, 0.4);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100;
+  }
+  button:hover { transform: scale(1.1); }
+
+  /* 🎁 GIFT */
+  .gift-container { position: relative; width: 260px; height: 300px; display: flex; justify-content: center; align-items: center; }
+  .gift-box { width: 160px; height: 160px; position: absolute; z-index: 20; cursor: pointer; transition: 0.6s ease; }
+  .box-body { width: 100%; height: 100%; background: var(--primary); border-radius: 10px; position: relative; }
+  .box-lid { width: 110%; height: 40px; background: var(--secondary); position: absolute; top: -5px; left: -5%; border-radius: 5px; z-index: 21; transition: 0.7s ease; }
+  .ribbon { position: absolute; width: 30px; height: 100%; background: var(--gold); left: 50%; transform: translateX(-50%); }
+  .gift-box.opened { opacity: 0; pointer-events: none; transform: scale(0.5); }
+  .main-photo { width: 220px; height: 280px; border: 6px solid white; border-radius: 15px; object-fit: cover; transform: scale(0); transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; }
+  .main-photo.reveal { transform: scale(1.1); opacity: 1; }
+
+  /* 🎂 CAKE */
+  .cake { position: relative; width: 150px; height: 100px; cursor: pointer; margin-bottom: 20px; }
+  .cake-bottom { position: absolute; bottom: 0; width: 150px; height: 60px; background: #633917; border-radius: 10px; }
+  .cake-icing { position: absolute; top: 30px; width: 150px; height: 20px; background: #fff; border-radius: 10px; }
+  .candle { position: absolute; top: -10px; left: 70px; width: 10px; height: 40px; background: #e74c3c; border-radius: 3px; }
+  .flame { position: absolute; top: -20px; left: -3px; width: 16px; height: 24px; background: orange; border-radius: 50%; box-shadow: 0 0 15px gold; animation: burn 0.2s infinite alternate; }
+  @keyframes burn { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  /* 📸 GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 400px; margin: 15px; }
+  .gallery-item { width: 100%; aspect-ratio: 3/4; border: 3px solid white; border-radius: 8px; object-fit: cover; }
+
+  /* 💍 FINAL PROMISE CARD (The Long Caption) */
+  .promise-card {
+    width: 90%;
+    max-width: 500px;
+    max-height: 60vh;
+    background: var(--glass);
+    padding: 30px;
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.3);
+    overflow-y: auto; /* Scrollable if text is very long */
+    text-align: left;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .promise-card h2 { text-align: center; color: var(--gold); margin-top: 0; font-family: 'Georgia', serif; }
+  .promise-card p { font-size: 17px; line-height: 1.8; margin-bottom: 15px; color: #fff; }
+
+  /* ✨ OPTIMIZED EMOJIS */
+  .emoji { position: absolute; bottom: -50px; pointer-events: none; z-index: 1; }
+
+  .no-btn { position: absolute; transition: 0.2s; }
+</style>
+</head>
+<body>
+
+<div id="s1" class="screen active">
+  <h1>💖 For My Likihitha 💖</h1>
+  <button onclick="next(2)">Open My Heart ✨</button>
+</div>
+
+<div id="s2" class="screen">
+  <h1 id="s2-title">🎁 Open Your Gift</h1>
+  <div class="gift-container">
+    <div id="box-wrap" class="gift-box" onclick="handleGift()">
+      <div class="box-lid"></div>
+      <div class="box-body"><div class="ribbon"></div></div>
+    </div>
+    <img id="gift-img" src="https://i.postimg.cc/YG28WcVv/pic1-jpeg.jpg" class="main-photo">
+  </div>
+  <button id="gift-next" style="display:none;" onclick="next(3)">Next ➡️</button>
+</div>
+
+<div id="s3" class="screen">
+  <h1 id="cake-h">🎂 Blow the Candle</h1>
+  <div class="cake" onclick="blow()">
+    <div class="cake-bottom"></div>
+    <div class="cake-icing"></div>
+    <div class="candle"><div id="flame" class="flame"></div></div>
+  </div>
+  <div style="background:var(--glass); padding:20px; border-radius:20px; width:80%;">
+    <span id="wish-txt" style="font-size:18px;">Make a wish, my love... ✨</span>
+  </div>
+  <button onclick="next(4)">Our Memories 📸</button>
+</div>
+
+<div id="s4" class="screen">
+  <h1>✨ Beautiful Moments ✨</h1>
+  <div class="gallery-grid">
+    <img src="https://i.postimg.cc/YG28WcVv/pic1-jpeg.jpg" class="gallery-item">
+    <img src="https://i.postimg.cc/njVTD85m/pic2-jpeg.jpg" class="gallery-item">
+    <img src="https://i.postimg.cc/TL2QD8S5/pic3-jpeg.jpg" class="gallery-item">
+    <img src="https://i.postimg.cc/njVTD85D/pic4-jpeg.jpg" class="gallery-item">
+  </div>
+  <button onclick="next(5)">Continue ➡️</button>
+</div>
+
+<div id="s5" class="screen">
+  <h1>💖 Do you love Sankeerth?</h1>
+  <div style="height:120px; position:relative; width:100%;">
+    <button onclick="next(6)">Yes 😍</button>
+    <button id="no1" class="no-btn">No 😜</button>
+  </div>
+</div>
+
+<div id="s6" class="screen">
+  <h1>💍 Will you marry me?</h1>
+  <div style="height:120px; position:relative; width:100%;">
+    <button onclick="next(7)">Yes 💖</button>
+    <button id="no2" class="no-btn">No 😜</button>
+  </div>
+</div>
+
+<div id="s7" class="screen">
+  <div style="font-size: 70px; margin-bottom:10px;">💍</div>
+  <div class="promise-card">
+    <h2>My Promises to You... 💖</h2>
+    <p><b>My Dearest Likihitha,</b></p>
+    <p>From the moment you entered my life, everything changed. You aren't just my partner; you are my peace, my joy, and my greatest strength. Today, as you said YES, I want to make these promises to you:</p>
+    
+    <p><b>✨ I Promise to Cherish You:</b> Not just today, but every single day. I will value your smile, your dreams, and every little thing that makes you "You."</p>
+    
+    <p><b>✨ I Promise to Stand by You:</b> Through the sunshine and the rain, through the laughter and the tears. You will never have to face anything alone because I am always right here.</p>
+    
+    <p><b>✨ I Promise to Grow with You:</b> To build a life filled with adventures, a home filled with warmth, and a future where we never stop falling in love.</p>
+    
+    <p>You are my world, Likihitha. I give you my heart, my loyalty, and my forever. ❤️</p>
+    
+    <p style="text-align:right;"><b>— Yours Forever, Sankeerth 💌</b></p>
+  </div>
+</div>
+
+<script>
+  // EMOJI ENGINE
+  const emojis = ['💖', '✨', '🌸', '💝', '💕', '⭐'];
+  function spawn() {
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.fontSize = (Math.random() * 20 + 20) + "px";
+    const duration = Math.random() * 3 + 4;
+    const sway = (Math.random() * 80 - 40);
+    const anim = e.animate([
+      { transform: 'translateY(0) translateX(0)', opacity: 0 },
+      { opacity: 1, offset: 0.2 },
+      { transform: `translateY(-110vh) translateX(${sway}px)`, opacity: 0 }
+    ], { duration: duration * 1000, easing: 'linear' });
+    document.body.appendChild(e);
+    anim.onfinish = () => e.remove();
+  }
+  setInterval(spawn, 400);
+
+  // NAVIGATION
+  function next(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+  }
+
+  // GIFT
+  function handleGift() {
+    const box = document.getElementById('box-wrap');
+    const img = document.getElementById('gift-img');
+    const btn = document.getElementById('gift-next');
+    box.classList.add('opened');
+    setTimeout(() => {
+      box.style.display = 'none';
+      img.classList.add('reveal');
+      document.getElementById('s2-title').innerText = "You're My Gift 💖";
+      btn.style.display = 'inline-block';
+    }, 600);
+  }
+
+  // CAKE
+  function blow() {
+    document.getElementById('flame').style.display = 'none';
+    document.getElementById('wish-txt').innerHTML = "<b>Wish accepted by the universe! 💖</b>";
+    document.getElementById('cake-h').innerText = "🎉 Happy Birthday, Queen!";
+  }
+
+  // NO BUTTONS
+  function moveNo(id) {
+    const b = document.getElementById(id);
+    b.onmouseover = () => {
+      b.style.left = Math.random() * 70 + "%";
+      b.style.top = Math.random() * 70 + "%";
+    };
+  }
+  moveNo('no1');
+  moveNo('no2');
+</script>
+</body>
+</html>
